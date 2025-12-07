@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+svg :focus {
+  outline: 3px solid rgba(14,165,233,0.35);
+  outline-offset: 3px;
+}
+
+/* seat animations */
+.seat-circle {
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1), filter 180ms;
+  transform-origin: center center;
+}
+.seat-circle.selected {
+  transform: scale(1.22);
+  filter: drop-shadow(0 6px 10px rgba(14,165,233,0.12));
+}
+
+/* drawer */
+.seat-drawer-backdrop {
+  background: rgba(15, 23, 42, 0.45); /* slate-900/45 */
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 160ms ease;
+}
+.seat-drawer {
+  transform: translateX(0);
+  animation: slideIn 220ms cubic-bezier(.2,.9,.2,1);
+}
+@keyframes slideIn {
+  from { transform: translateX(18px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* toast */
+.toast-item {
+  animation: toastIn 260ms cubic-bezier(.2,.9,.2,1);
+}
+@keyframes toastIn {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* svg focus */
+svg :focus {
+  outline: 3px solid rgba(14,165,233,0.18);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* make pointer events for panning nicer on touch */
+svg { touch-action: none; }
